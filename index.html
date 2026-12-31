@@ -13,8 +13,18 @@ main{width:min(100vw,760px);min-height:100svh;display:flex;flex-direction:column
 #flower{width:min(94vw,610px);height:auto;overflow:visible;filter:drop-shadow(0 0 16px #f0448a66)}
 .petal{opacity:0;animation:appear 1.4s ease forwards}
 @keyframes appear{to{opacity:1}}
-.center{animation:pulse 2s ease-in-out infinite alternate}
+.center{animation:pulse 2s ease-in-out infinite alternate;cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .25s}
+.center:hover{transform:scale(1.06)}
+.center:focus{outline:none;filter:drop-shadow(0 0 12px #fff)}
 @keyframes pulse{to{filter:drop-shadow(0 0 18px #ff5e9d)}}
+.message-overlay{position:fixed;inset:0;z-index:5;display:none;place-items:center;padding:22px;background:#050308d9;backdrop-filter:blur(7px)}
+.message-overlay.show{display:grid;animation:fadeIn .35s ease both}
+.message-card{position:relative;width:min(90vw,430px);padding:34px 25px 28px;border:1px solid #d86a98;border-radius:22px;background:radial-gradient(ellipse at top,#4a1732 0%,#210b19 48%,#100711 100%);box-shadow:0 0 45px #f0448a55;text-align:center;animation:openNote .65s cubic-bezier(.2,.8,.2,1) both}
+.message-card .envelope{font-size:38px;margin-bottom:12px}
+.message-card h2{font-weight:normal;font-size:25px;color:#ffd2e3;margin:0 0 15px}
+.message-card p{font-size:17px;line-height:1.7;color:#f5cada;margin:0}
+.close-message{margin-top:22px;border:1px solid #d95b8c;border-radius:999px;padding:10px 20px;background:#351126;color:#ffd2e3;font-size:14px;cursor:pointer}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
 h1{font-size:clamp(28px,7vw,48px);font-weight:normal;letter-spacing:2px;margin:2px 0 0;color:#ffd2e3;text-shadow:0 0 18px #ff4d91}
 .note{font-size:clamp(15px,3.8vw,20px);color:#eab8ca;text-align:center;line-height:1.55;margin:0;max-width:34ch}
 .small{font:12px Arial,sans-serif;letter-spacing:3px;color:#987184;text-transform:uppercase;margin-top:8px}
@@ -39,30 +49,38 @@ h1{font-size:clamp(28px,7vw,48px);font-weight:normal;letter-spacing:2px;margin:2
  <clipPath id="petalClip"><use href="#petalShape"/></clipPath>
 </defs>
 <g id="petals"></g>
-<circle class="center" cx="300" cy="300" r="52" fill="url(#pink)" stroke="#ffd0e1" stroke-width="2"/>
-<text x="300" y="294" text-anchor="middle" fill="#390d25" font-size="16" font-weight="bold">КАРИНА</text>
-<text x="300" y="317" text-anchor="middle" fill="#390d25" font-size="20">♥</text>
+<g class="center" id="centerButton" role="button" tabindex="0" aria-label="Открыть послание">
+ <circle cx="300" cy="300" r="52" fill="url(#pink)" stroke="#ffd0e1" stroke-width="2"/>
+ <text x="300" y="294" text-anchor="middle" fill="#390d25" font-size="16" font-weight="bold" pointer-events="none">КАРИНА</text>
+ <text x="300" y="317" text-anchor="middle" fill="#390d25" font-size="20" pointer-events="none">♥</text>
+</g>
 </svg>
 <h1>Карина</h1>
 <p class="note">С тобой даже самые обычные дни становятся особенными. ❤️</p>
 <div class="small">с любовью, для тебя</div>
-<button class="surprise-btn" id="surpriseButton" type="button" aria-expanded="false" aria-controls="surprise">♡ Маленький сюрприз</button>
-<section class="surprise" id="surprise" aria-live="polite">
- <div class="seal">💌</div>
- <p>Если бы мне снова пришлось выбирать, кому дарить своё тепло, с кем делить радость и самые обычные моменты, я бы снова выбрал тебя. Спасибо, что ты есть. Я очень тебя люблю. ❤️</p>
+<section class="message-overlay" id="messageOverlay" role="dialog" aria-modal="true" aria-labelledby="messageTitle">
+ <div class="message-card">
+  <div class="envelope">💌</div>
+  <h2 id="messageTitle">Для тебя, Карина</h2>
+  <p>Если бы мне снова пришлось выбирать, кому дарить своё тепло, с кем делить радость и самые обычные моменты, я бы снова выбрал тебя. Спасибо, что ты есть. Я очень тебя люблю. ❤️</p>
+  <button class="close-message" id="closeMessage" type="button">Закрыть ❤️</button>
+ </div>
 </section>
 </main>
 <script>
-const surpriseButton=document.getElementById('surpriseButton');
-const surprise=document.getElementById('surprise');
-surpriseButton.addEventListener('click',()=>{
- const opened=surprise.classList.toggle('show');
- surpriseButton.setAttribute('aria-expanded',String(opened));
- surpriseButton.textContent=opened?'♡ Спрятать послание':'♡ Маленький сюрприз';
-});
+const centerButton=document.getElementById('centerButton');
+const messageOverlay=document.getElementById('messageOverlay');
+const closeMessage=document.getElementById('closeMessage');
+function openMessage(){messageOverlay.classList.add('show');closeMessage.focus();}
+function hideMessage(){messageOverlay.classList.remove('show');centerButton.focus();}
+centerButton.addEventListener('click',openMessage);
+centerButton.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openMessage();}});
+closeMessage.addEventListener('click',hideMessage);
+messageOverlay.addEventListener('click',event=>{if(event.target===messageOverlay)hideMessage();});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&messageOverlay.classList.contains('show'))hideMessage();});
 const group=document.getElementById('petals');
 const ns='http://www.w3.org/2000/svg';
-const phrase='Карина • я тебя люблю • ';
+const phrase='Люблю Карину • ';
 for(let p=0;p<8;p++){
  const outer=document.createElementNS(ns,'g');
  outer.setAttribute('transform',`rotate(${p*45} 300 300)`);
