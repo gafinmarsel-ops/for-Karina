@@ -52,16 +52,16 @@ for(let p=0;p<8;p++){
  petal.style.animationDelay=(p*.18)+'s';
  const clipped=document.createElementNS(ns,'g');
  clipped.setAttribute('clip-path','url(#petalClip)');
- for(let y=101;y<296;y+=13){
+ for(let y=125;y<286;y+=18){
   const line=document.createElementNS(ns,'text');
   line.setAttribute('x','300');
   line.setAttribute('y',String(y));
   line.setAttribute('text-anchor','middle');
-  line.setAttribute('font-size','10.5');
+  line.setAttribute('font-size','8');
   line.setAttribute('font-family','monospace');
   line.setAttribute('font-weight','bold');
   line.setAttribute('fill',(Math.floor(y/13)%2?'#ff9fc2':'#ffd4e3'));
-  line.textContent=phrase+phrase+phrase;
+  line.textContent=phrase+phrase;
   clipped.appendChild(line);
  }
  petal.appendChild(clipped);
