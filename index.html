@@ -28,7 +28,7 @@ h1{font-size:clamp(28px,7vw,48px);font-weight:normal;letter-spacing:2px;margin:2
 <svg id="flower" viewBox="0 0 600 600" role="img" aria-label="Розовый цветок из слов «Карина, я тебя люблю»">
 <defs>
  <radialGradient id="pink"><stop stop-color="#ffd1e2"/><stop offset=".55" stop-color="#ff75aa"/><stop offset="1" stop-color="#a91e59"/></radialGradient>
- <path id="petalShape" d="M300 300 C245 255 214 180 250 112 C268 78 292 69 300 69 C308 69 332 78 350 112 C386 180 355 255 300 300Z"/>
+ <path id="petalShape" d="M300 300 C270 265 250 205 263 151 C273 111 290 88 300 82 C310 88 327 111 337 151 C350 205 330 265 300 300Z"/>
  <clipPath id="petalClip"><use href="#petalShape"/></clipPath>
 </defs>
 <g id="petals"></g>
@@ -44,15 +44,15 @@ h1{font-size:clamp(28px,7vw,48px);font-weight:normal;letter-spacing:2px;margin:2
 const group=document.getElementById('petals');
 const ns='http://www.w3.org/2000/svg';
 const phrase='Карина • я тебя люблю • ';
-for(let p=0;p<10;p++){
+for(let p=0;p<8;p++){
  const outer=document.createElementNS(ns,'g');
- outer.setAttribute('transform',`rotate(${p*36} 300 300)`);
+ outer.setAttribute('transform',`rotate(${p*45} 300 300)`);
  const petal=document.createElementNS(ns,'g');
  petal.setAttribute('class','petal');
- petal.style.animationDelay=(p*.16)+'s';
+ petal.style.animationDelay=(p*.18)+'s';
  const clipped=document.createElementNS(ns,'g');
  clipped.setAttribute('clip-path','url(#petalClip)');
- for(let y=91;y<296;y+=13){
+ for(let y=101;y<296;y+=13){
   const line=document.createElementNS(ns,'text');
   line.setAttribute('x','300');
   line.setAttribute('y',String(y));
@@ -69,8 +69,8 @@ for(let p=0;p<10;p++){
  outline.setAttribute('href','#petalShape');
  outline.setAttribute('fill','none');
  outline.setAttribute('stroke','#ff8eb7');
- outline.setAttribute('stroke-opacity','.35');
- outline.setAttribute('stroke-width','1.2');
+ outline.setAttribute('stroke-opacity','.45');
+ outline.setAttribute('stroke-width','1.5');
  petal.appendChild(outline);
  outer.appendChild(petal);
  group.appendChild(outer);
